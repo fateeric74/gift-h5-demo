@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今天有个人让我带句话给你</title>
+<!--
+  一纸红封 · 情侣电子礼物商业版模板（单文件，零外部依赖）
+  换客户素材：只改下面 GIFT_CONFIG，或用 build.py + config.json 生成订单文件。
+  模式：CONFIG.mode = "preview" 带水印 / "final" 无水印。
+  正式交付请用 build.py 生成 final 文件（会物理删除水印代码），不要直接把本模板发客户。
+-->
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:#EFE9DD}
+  body{max-width:480px;margin:0 auto;height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;
+    scroll-snap-type:y mandatory;background:#F6F1E7;color:#2B2723;
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-touch-callout:none}
+  body::before{content:"";position:fixed;inset:0;max-width:480px;margin:0 auto;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.24 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  section{min-height:100vh;min-height:100dvh;scroll-snap-align:start;position:relative;z-index:2;
+    display:flex;flex-direction:column;justify-content:center;padding:64px 24px;
+    padding-top:max(64px,env(safe-area-inset-top));padding-bottom:max(64px,env(safe-area-inset-bottom))}
+  h1,h2{font-family:"Songti SC","Noto Serif SC",serif;font-weight:600;letter-spacing:.02em;line-height:1.5}
+  h1{font-size:27px}h2{font-size:23px;margin-bottom:20px}
+  p{font-size:16.5px;line-height:1.85}
+  .sub{color:#7A6E60;font-size:14px;margin-top:12px}
+  .fade{opacity:0;transform:translateY(12px);transition:opacity .42s cubic-bezier(.22,.61,.36,1),transform .42s cubic-bezier(.22,.61,.36,1)}
+  .in .fade{opacity:1;transform:none}
+  .in .d1{transition-delay:.12s}.in .d2{transition-delay:.24s}.in .d3{transition-delay:.36s}
+  .polaroid{background:#FCF9F2;padding:10px 10px 34px;border-radius:3px;position:relative;
+    box-shadow:0 6px 18px rgba(60,45,30,.14),0 1px 0 rgba(255,255,255,.6) inset}
+  .polaroid .ph{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid rgba(0,0,0,.06);
+    filter:saturate(.92) contrast(1.02);background:#EFE6D4}
+  .polaroid figcaption{font-family:"Kaiti SC","STKaiti",serif;font-size:13px;color:#7A6E60;text-align:center;margin-top:9px;transform:rotate(-2deg)}
+  .tape{position:absolute;top:-12px;left:-18px;width:92px;height:26px;z-index:3;transform:rotate(-8deg);
+    background:rgba(201,180,142,.55);clip-path:polygon(2% 0,98% 6%,100% 92%,0 100%,3% 50%)}
+  .hero{width:min(72vw,300px);margin:28px auto 8px;transform:rotate(-3deg)}
+  .press{margin:34px auto 0;text-align:center;color:#B4553F;font-size:15px;letter-spacing:.08em;animation:breathe 2.4s ease-in-out infinite;user-select:none;cursor:pointer}
+  @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+  .bar{width:150px;height:3px;background:rgba(201,180,142,.4);border-radius:99px;margin:12px auto 0;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:#B4553F;border-radius:99px}
+  .row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 20px;scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .row .polaroid{flex:0 0 68%;scroll-snap-align:center}
+  .hint{color:#7A6E60;font-size:13px;text-align:center}
+  .things{list-style:none;margin-top:6px}
+  .things li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed rgba(201,180,142,.55);font-size:16.5px;line-height:1.7}
+  .things li:last-child{border-bottom:none}
+  .num{flex:0 0 26px;height:26px;border:1px solid #B4553F;color:#B4553F;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:2px}
+  .letter{background:#FCF9F2;border-radius:6px;padding:28px 24px;position:relative;box-shadow:0 6px 18px rgba(60,45,30,.14)}
+  .letter p+p{margin-top:12px}
+  .voice{margin-top:22px;display:flex;align-items:center;gap:12px;background:#F6F1E7;border:1px solid rgba(201,180,142,.6);
+    border-radius:999px;padding:10px 18px 10px 10px;font-size:14px;color:#7A6E60;cursor:pointer}
+  .voice b{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#B4553F;color:#FCF9F2;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:400}
+  .voice .prog{flex:1;height:3px;background:rgba(201,180,142,.4);border-radius:99px;overflow:hidden}
+  .voice .prog i{display:block;height:100%;width:0;background:#B4553F}
+  .sign{font-family:"Kaiti SC","STKaiti",serif;font-size:19px;text-align:right;margin-top:26px;transform:rotate(-2deg)}
+  .days{text-align:center;margin:22px 0 4px;color:#7A6E60;font-size:14px}
+  .days b{font-family:"Songti SC","Noto Serif SC",serif;font-size:34px;color:#B4553F;font-weight:600;padding:0 4px}
+  .btns{display:flex;gap:14px;justify-content:center;margin-top:36px}
+  button{height:48px;padding:0 26px;border-radius:999px;font-size:15px;cursor:pointer;font-family:inherit}
+  .primary{background:#B4553F;color:#FCF9F2;border:none}
+  .ghost{background:transparent;color:#7A6E60;border:1px solid rgba(201,180,142,.8)}
+  .brand{text-align:center;color:#7A6E60;font-size:12px;letter-spacing:.14em;margin-top:44px}
+  @media (prefers-reduced-motion:reduce){.fade{transition:none;opacity:1;transform:none}.press{animation:none}}
+  
+</style>
+</head>
+<body>
+<main id="app" aria-label="电子礼物"></main>
+
+<script>
+"use strict";
+/* ===== 客户配置：只改这里（或用 build.py 注入 config.json） ===== */
+const GIFT_CONFIG = {"brand": "一 纸 红 封 · 原 创 定 制", "counter": {"label": "这是我们在一起的第", "mode": "countup", "startDate": "2025-07-23", "targetDate": "", "unit": "天"}, "coverCaption": "先别划走，就一分钟", "coverSub": "（不是广告，也不是诈骗，往下按就行）", "coverTitle": "今天有个人让我带句话给你", "ending": "生日快乐。剩下的日子我陪你过，不用回消息，看完就行。", "endingTitle": "好了，说完了", "letter": ["其实也没什么大事。就是想让你知道，这一年你辛苦了，我看见了。", "以后有事别自己扛，我又不是外人。"], "letterTitle": "剩下的我写在这儿了", "mode": "final", "opening": ["本来想发条微信算了。打了删，删了打，最后决定做个小东西给你。", "你慢慢看，不着急。看到最后就行。"], "openingTitle": "先说清楚，这玩意儿不贵，\n但我做了挺久", "photos": [{"caption": "这张你当时不知道我在拍", "src": "p1.jpg"}, {"caption": "你笑的时候眼睛会没了", "src": "p2.jpg"}, {"caption": "这天风很大，你一直按着头发", "src": "p3.jpg"}, {"caption": "这张我看了很多遍", "src": "p4.jpg"}], "photosTitle": "这几张我一直留着", "pressText": "按住揭开封口", "recipient": "小满", "scene": "birthday", "sign": "你的阿哲", "thingsTitle": "我记性不好，但这三件我记着", "threeThings": ["你不吃香菜，但会帮我挑出来", "你说过想去海边看一次日出，还没去成", "你生气的时候会先不说话，然后自己好"], "voice": {"label": "语音条 · 点开听", "src": "voice.m4a"}};
+
+const SCENE_DEFAULTS = {
+  birthday:    {ending: "生日快乐。剩下的日子我陪你过，不用回消息，看完就行。"},
+  anniversary: {ending: "又一年了。没什么大话，就是还想跟你一起过。"},
+  confession:  {ending: "话说完了。你不用马上回，想好了回我一句话就行。"}
+};
+const C = Object.assign({}, SCENE_DEFAULTS[GIFT_CONFIG.scene] || {}, GIFT_CONFIG);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nl2br = s => esc(s).replace(/\n/g, "<br>");
+
+function placeholder(label){
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='800'>
+    <rect width='600' height='800' fill='#EFE6D4'/>
+    <circle cx='238' cy='330' r='52' fill='none' stroke='#C9B48E' stroke-width='5'/>
+    <circle cx='362' cy='330' r='52' fill='none' stroke='#C9B48E' stroke-width='5'/>
+    <path d='M160 560 Q238 440 300 560 Q362 440 440 560' fill='none' stroke='#C9B48E' stroke-width='5' stroke-linecap='round'/>
+    <path d='M300 210 c-14-22-52-12-52 12 0 20 30 34 52 52 22-18 52-32 52-52 0-24-38-34-52-12z' fill='#B4553F' opacity='.75'/>
+    <text x='300' y='660' text-anchor='middle' font-size='30' fill='#7A6E60' font-family='sans-serif'>照片位 ${esc(label)} · 换成你们的合照</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function counterValue(){
+  const ct = C.counter || {};
+  const day = 864e5, today = new Date(); today.setHours(0,0,0,0);
+  if (ct.mode === "countdown" && ct.targetDate){
+    let target = new Date(ct.targetDate + "T00:00:00");
+    if (ct.repeatYearly && target < today) target.setFullYear(target.getFullYear() + 1);
+    return Math.max(0, Math.round((target - today) / day));
+  }
+  if (ct.startDate){
+    const start = new Date(ct.startDate + "T00:00:00");
+    return Math.max(1, Math.round((today - start) / day) + 1);
+  }
+  return "";
+}
+
+const photos = (C.photos || []).slice(0, 12);
+const hero = photos[0] || {src:"", caption:C.coverCaption};
+const rest = photos.slice(1);
+document.title = C.coverTitle || document.title;
+
+document.getElementById("app").innerHTML = `
+<section id="s1">
+  <h1 class="fade">${nl2br(C.coverTitle)}</h1>
+  <p class="sub fade d1">${esc(C.coverSub)}</p>
+  <figure class="polaroid hero fade d2"><i class="tape"></i>
+    <img class="ph" data-src="${esc(hero.src)}" data-label="p1" alt="封面照片">
+    <figcaption>${esc(hero.caption || C.coverCaption)}</figcaption>
+  </figure>
+  <div class="press" id="press" role="button" aria-label="${esc(C.pressText)}">${esc(C.pressText)}<div class="bar"><i id="barFill"></i></div></div>
+</section>
+<section>
+  <h2 class="fade">${nl2br(C.openingTitle)}</h2>
+  ${(C.opening||[]).map((t,i)=>`<p class="fade d${i+1}"${i?' style="margin-top:14px"':""}>${esc(t)}</p>`).join("")}
+</section>
+<section>
+  <h2 class="fade">${esc(C.photosTitle)}</h2>
+  <div class="row fade d1">
+    ${rest.map((p,i)=>`<figure class="polaroid" style="transform:rotate(${[-2,1.6,-1.2,2,-1.6][i%5]}deg)">
+      <img class="ph" data-src="${esc(p.src)}" data-label="p${i+2}" alt="照片${i+2}" loading="lazy" decoding="async">
+      <figcaption>${esc(p.caption||"")}</figcaption></figure>`).join("")}
+  </div>
+  <p class="hint fade d2">← 左右滑，还有 →</p>
+</section>
+<section>
+  <h2 class="fade">${esc(C.thingsTitle)}</h2>
+  <ul class="things">
+    ${(C.threeThings||[]).slice(0,3).map((t,i)=>`<li class="fade d${i+1}"><span class="num">${i+1}</span>${esc(t)}</li>`).join("")}
+  </ul>
+</section>
+<section>
+  <h2 class="fade">${esc(C.letterTitle)}</h2>
+  <div class="letter fade d1">
+    ${(C.letter||[]).map(t=>`<p>${esc(t)}</p>`).join("")}
+    <div class="voice" id="voice" role="button" aria-label="播放语音"><b id="voiceIcon">▶</b>
+      <span id="voiceLabel">${esc((C.voice||{}).label || "语音条 · 点开听")}</span>
+      <span class="prog"><i id="voiceProg"></i></span><span id="voiceTime"></span>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="fade">${esc(C.endingTitle)}</h2>
+  <p class="fade d1">${esc(C.ending)}</p>
+  ${counterValue() !== "" ? `<p class="days fade d2">${esc((C.counter||{}).label || "")}<b>${counterValue()}</b>${esc((C.counter||{}).unit || "天")}</p>` : ""}
+  <p class="sign fade d3">—— ${esc(C.sign)}</p>
+  <div class="btns fade d3">
+    <button class="primary" id="again">再看一遍</button>
+    <button class="ghost" id="save">存到相册</button>
+  </div>
+  ${C.brand ? `<p class="brand">${esc(C.brand)}</p>` : ""}
+</section>`;
+
+document.querySelectorAll("img[data-src]").forEach(img => {
+  img.src = img.dataset.src || placeholder(img.dataset.label);
+  img.onerror = () => { img.onerror = null; img.src = placeholder(img.dataset.label); };
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), {threshold:.35});
+document.querySelectorAll("section").forEach(s => io.observe(s));
+
+const press = document.getElementById("press"), fill = document.getElementById("barFill");
+let raf, t0;
+function step(t){
+  const p = Math.min(1, (t - t0) / 600);
+  fill.style.width = (p * 100) + "%";
+  if (p < 1) raf = requestAnimationFrame(step);
+  else document.querySelectorAll("section")[1].scrollIntoView({behavior:"smooth"});
+}
+press.addEventListener("pointerdown", e => { e.preventDefault(); t0 = performance.now(); raf = requestAnimationFrame(step); });
+["pointerup","pointerleave","pointercancel"].forEach(ev => press.addEventListener(ev, () => {
+  cancelAnimationFrame(raf); if (fill.style.width !== "100%") fill.style.width = "0";
+}));
+
+document.getElementById("again").addEventListener("click", () =>
+  document.getElementById("s1").scrollIntoView({behavior:"smooth"}));
+document.getElementById("save").addEventListener("click", () =>
+  alert("长按截图，就能存到相册啦"));
+
+// 语音条：配置了 src 就播真实音频（点击才播，进度跟真实时间走）；没配显示占位提示
+(function(){
+  const box = document.getElementById("voice"), icon = document.getElementById("voiceIcon"),
+        label = document.getElementById("voiceLabel"), prog = document.getElementById("voiceProg"),
+        time = document.getElementById("voiceTime"), src = (C.voice || {}).src;
+  if (!src){ box.addEventListener("click", () => label.textContent = "样品占位 · 正式版换成你的语音"); return; }
+  const audio = new Audio(src); audio.preload = "metadata";
+  const fmt = s => isFinite(s) ? Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0") : "";
+  audio.addEventListener("loadedmetadata", () => time.textContent = fmt(audio.duration));
+  audio.addEventListener("timeupdate", () => {
+    if (audio.duration) prog.style.width = (audio.currentTime / audio.duration * 100) + "%";
+    time.textContent = fmt(audio.currentTime);
+  });
+  audio.addEventListener("ended", () => { icon.textContent = "▶"; prog.style.width = "0"; });
+  audio.addEventListener("error", () => label.textContent = "语音没加载出来，附件里还有一份");
+  box.addEventListener("click", () => {
+    if (audio.paused){ audio.play(); icon.textContent = "❚❚"; }
+    else { audio.pause(); icon.textContent = "▶"; }
+  });
+})();
+
+
+</script>
+</body>
+</html>
