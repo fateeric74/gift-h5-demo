@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>纪念日 · 一纸红封</title><style>:root{--bg:#f7f1e5;--bg2:#f5e6cf;--ink:#4a3b2a;--acc:#b07d4f;--soft:#f5f0e2}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+#app{max-width:430px;margin:0 auto;height:100dvh;position:relative;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));overflow:hidden}
+#app:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:22px 22px;opacity:.35;pointer-events:none}
+#bar{position:absolute;top:0;left:0;height:4px;background:var(--acc);width:0;transition:width .4s;z-index:9}
+#music{position:absolute;top:14px;right:14px;z-index:9;border:1.5px solid var(--ink);background:rgba(255,255,255,.75);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
+.screen{position:absolute;inset:0;padding:56px 26px 96px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-y:auto}
+.screen.on{display:flex;animation:in .55s ease}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kicker{letter-spacing:.35em;font-size:12px;opacity:.65;margin-bottom:14px}
+h1{font-size:34px;line-height:1.3;margin-bottom:14px;font-weight:800}
+h2{font-size:26px;line-height:1.4;margin-bottom:12px}
+p{font-size:16px;line-height:1.75;opacity:.88;max-width:320px}
+.big{font-size:76px;line-height:1.15;animation:breath 2.2s ease-in-out infinite;cursor:pointer;user-select:none}
+@keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.btn{margin-top:22px;background:var(--acc);color:#fff;border:none;border-radius:999px;padding:14px 34px;font-size:16px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.18);cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.8);color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+#nav{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:14px;z-index:9}
+#nav button{border:1.5px solid var(--ink);background:rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:11px 26px;font-size:15px;font-weight:700}
+#nav #next{background:var(--ink);color:#fff}
+.card{background:rgba(255,255,255,.82);border-radius:20px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.10);width:100%;max-width:340px;margin-top:16px}
+.opts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px;margin-top:18px}
+.opts button{padding:14px;border-radius:16px;border:1.5px solid var(--ink);background:rgba(255,255,255,.85);font-size:16px;color:var(--ink)}
+.opts button.right{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:340px;margin-top:16px}
+.pola{background:#fff;padding:10px 10px 26px;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.14);transform:rotate(-2deg);cursor:pointer;transition:transform .3s}
+.pola:nth-child(even){transform:rotate(2deg)}
+.pola .ph{height:104px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.pola span{font-size:13px;display:block;margin-top:8px}
+.tl{text-align:left;width:100%;max-width:330px;margin-top:14px}
+.tl div{border-left:2px dashed var(--acc);padding:0 0 18px 18px;position:relative}
+.tl div:before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl b{display:block;font-size:15px}.tl span{font-size:14px;opacity:.8;line-height:1.6}
+.num{font-size:52px;font-weight:800;color:var(--acc);line-height:1.2}
+#wm{display:none;position:absolute;inset:-40%;z-index:20;pointer-events:none;transform:rotate(-24deg);font-size:20px;font-weight:700;color:rgba(0,0,0,.16);line-height:3.2;text-align:center}
+body.preview #wm{display:block}
+.heart{position:absolute;top:-30px;animation:fall linear forwards;z-index:5;pointer-events:none}
+@keyframes fall{to{transform:translateY(110dvh) rotate(300deg);opacity:.2}}
+canvas.fx{position:absolute;inset:0;z-index:4;pointer-events:none}
+.scratch{position:relative;width:300px;height:150px;border-radius:18px;overflow:hidden;margin-top:18px;box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.scratch .under{position:absolute;inset:0;background:var(--soft);display:flex;align-items:center;justify-content:center;padding:18px;font-size:17px;font-weight:700;line-height:1.6}
+.scratch canvas{position:absolute;inset:0;touch-action:none}
+input[type=range]{width:300px;margin-top:20px;accent-color:var(--acc)}
+.check{text-align:left;max-width:320px;width:100%;margin-top:14px}
+.check label{display:flex;gap:10px;background:rgba(255,255,255,.82);padding:13px 16px;border-radius:14px;margin-bottom:10px;font-size:15px;align-items:center}
+.small{font-size:13px;opacity:.65;margin-top:14px}
+.brand{position:absolute;bottom:74px;left:0;right:0;font-size:12px;opacity:.5;letter-spacing:.2em;z-index:8;text-align:center}
+</style></head>
+<body><div id="app"><div id="bar"></div><button id="music">♪ 音乐</button><section class="screen" data-type=""><div class="kicker">ANNIVERSARY</div><div class="big" id="capsule">💊</div><h1>时光胶囊</h1><p>这是我们存了很久的东西。<br>点三下，打开它。</p><p class="small" id="capTip">点胶囊 0 / 3</p></section><section class="screen" data-type=""><div class="kicker">我们的时间线</div><h2>拖动看看</h2><div class="num" id="tlYear">2024</div><p id="tlText">第一次见面，你迟到了十分钟，跑得满头汗。</p><input type="range" min="0" max="3" step="1" value="0" id="tlRange"></section><section class="screen" data-type=""><div class="kicker">走过的地方</div><h2>点亮我们的足迹</h2><div class="grid"><div class="pola" onclick="pin(this)"><div class="ph" style="background:#e8f5e9">🏯</div><span>老城墙 · 第一次旅行</span></div><div class="pola" onclick="pin(this)"><div class="ph" style="background:#e3f2fd">🌊</div><span>海边 · 你捡的贝壳还在</span></div><div class="pola" onclick="pin(this)"><div class="ph" style="background:#fff3cd">🏔️</div><span>山顶 · 风大得说不出话</span></div><div class="pola" onclick="pin(this)"><div class="ph" style="background:#ffe3ec">🎡</div><span>游乐园 · 摩天轮最高处</span></div></div><p class="small" id="pinTip">点一张，点亮一个地方。</p></section><section class="screen" data-type=""><div class="kicker">记忆问答</div><h2>我送你的第一件礼物是？</h2><div class="opts"><button onclick="quiz(this.closest('.screen'),this,false,'那是生日送的，再想想。')">一本书</button><button onclick="quiz(this.closest('.screen'),this,true,'对。一把伞，因为那天天气预报说有雨。')">一把伞</button><button onclick="quiz(this.closest('.screen'),this,false,'花是后来才敢送的。')">一束花</button></div><p class="fb" style="margin-top:16px"></p></section><section class="screen" data-type="scratch"><div class="kicker">刮刮乐 · 纪念版</div><h2>刮开一句真心话</h2><div class="scratch"><div class="under">吵架可以，冷战不行。<br>这是我们说好的。</div><canvas width="300" height="150"></canvas></div></section><section class="screen" data-type=""><div class="kicker">照片墙</div><h2>这些年</h2><div class="grid"><div class="pola"><div class="ph" style="background:#f5f0e2">📷</div><span>第一年 · 有点拘谨</span></div><div class="pola"><div class="ph" style="background:#ffe8d4">🧡</div><span>第二年 · 开始放肆笑</span></div><div class="pola"><div class="ph" style="background:#e8f5e9">🏠</div><span>第三年 · 有了小窝</span></div><div class="pola"><div class="ph" style="background:#ffe3ec">👫</div><span>今年 · 还是我们</span></div></div></section><section class="screen" data-type="letter2"><div class="kicker">一封信</div><div class="card"><p id="letter2" style="text-align:left;min-height:150px"></p></div><button class="btn ghost" onclick="typewrite(document.querySelector('#letter2'),CONFIG.letter)">重新读一遍</button></section><section class="screen" data-type="nextday"><div class="kicker">下一个纪念日</div><div class="num" id="nextDays">0</div><h2>天后</h2><p>到时候我们还去吃那家小店，<br>坐靠窗的位置。</p></section><section class="screen" data-type=""><div class="kicker">我们的约定</div><h2>勾掉做到的</h2><div class="check"><label><input type="checkbox" checked> 每周一起吃一顿饭</label><label><input type="checkbox" checked> 吵架不过夜</label><label><input type="checkbox"> 一年旅行两次</label><label><input type="checkbox"> 存一笔旅行基金</label></div></section><section class="screen" data-type="days2"><div class="kicker">在一起</div><div class="num" id="days2">0</div><h2>天</h2><p id="days2Sub"></p></section><section class="screen" data-type=""><div class="kicker">封存</div><div class="big">🔒</div><h1>明年再打开</h1><p>今年的故事先存到这里。<br>明年的我们，会写得更好。</p><button class="btn" onclick="rain(26,'🧡')">封存好运</button><p class="small">截图这一页，就是纪念日海报。</p></section><div class="brand">一纸红封 · 原创定制</div><div id="nav"><button id="prev">← 返回</button><button id="next">继续 →</button></div><div id="wm">一纸红封 · 预览版　一纸红封 · 预览版　一纸红封 · 预览版　一纸红封 · 预览版　一纸红封 · 预览版　一纸红封 · 预览版</div></div>
+<script>const CONFIG={"startDate": "2024-02-14", "letter": "这封信写给我们。\n日子不是天天有惊喜，更多是买菜、等车、谁先洗澡。但就是这些小事，把我们绑得越来越紧。\n下一年，继续好好过。"};
+let ct=0;document.querySelector('#capsule').onclick=e=>{ct++;e.target.style.transform='rotate('+(ct*40)+'deg) scale('+(1+ct*.1)+')';document.querySelector('#capTip').textContent=ct<3?('点胶囊 '+ct+' / 3'):'打开了，点继续 →';if(ct===3)rain(18,'✨');};
+const tl=[['2024','第一次见面，你迟到了十分钟，跑得满头汗。'],['2024 · 夏','第一次旅行，导航导错路，反而发现一家好吃的面馆。'],['2025','搬进小窝，沙发是我们一起挑的，坐下去就不想起来。'],['今年','日子平平常常，但每天回家有人说话，就很好。']];
+document.querySelector('#tlRange').oninput=e=>{const v=tl[e.target.value];document.querySelector('#tlYear').textContent=v[0];document.querySelector('#tlText').textContent=v[1];};
+let pins=0;function pin(el){if(el.dataset.lit)return;el.dataset.lit=1;el.style.outline='3px solid var(--acc)';pins++;document.querySelector('#pinTip').textContent='已点亮 '+pins+' / 4 个地方';if(pins===4)rain(18,'📍');}
+function init_letter2(){typewrite(document.querySelector('#letter2'),CONFIG.letter);}
+function init_nextday(){const now=new Date(),base=new Date(CONFIG.startDate);let next=new Date(now.getFullYear(),base.getMonth(),base.getDate());if(next<now)next=new Date(now.getFullYear()+1,base.getMonth(),base.getDate());countTo(document.querySelector('#nextDays'),Math.ceil((next-now)/864e5));}
+function init_days2(){const d=daysSince(CONFIG.startDate);countTo(document.querySelector('#days2'),d);document.querySelector('#days2Sub').textContent='约 '+(d/365).toFixed(1)+' 年。谢谢你，把普通日子过成了纪念日。';}
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let cur=0;const screens=$$('.screen');
+function show(i){cur=Math.max(0,Math.min(screens.length-1,i));screens.forEach((s,k)=>s.classList.toggle('on',k===cur));$('#bar').style.width=((cur+1)/screens.length*100)+'%';$('#prev').style.visibility=cur?'visible':'hidden';$('#next').textContent=cur===screens.length-1?'再看一遍 ↺':'继续 →';const t=screens[cur].dataset.type;if(t&&window['init_'+t])window['init_'+t](screens[cur]);}
+$('#next').onclick=()=>show(cur===screens.length-1?0:cur+1);
+$('#prev').onclick=()=>show(cur-1);
+if(new URLSearchParams(location.search).get('preview')==='1')document.body.classList.add('preview');
+function rain(n=18,e='💗'){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='heart';h.textContent=e;h.style.left=Math.random()*96+'%';h.style.fontSize=(14+Math.random()*20)+'px';h.style.animationDuration=(2.4+Math.random()*2)+'s';$('#app').appendChild(h);setTimeout(()=>h.remove(),5000);}}
+let AC,playing=false,timer;const notes=[523,587,659,784,659,587,523,440];
+$('#music').onclick=()=>{if(playing){clearInterval(timer);playing=false;$('#music').textContent='♪ 音乐';return;}AC=AC||new(window.AudioContext||window.webkitAudioContext)();let i=0;const play=()=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.9);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+1);};play();timer=setInterval(play,620);playing=true;$('#music').textContent='♪ 播放中';};
+function typewrite(el,text){el.textContent='';let i=0;const t=setInterval(()=>{el.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(t);},55);}
+function daysSince(d){return Math.floor((Date.now()-new Date(d))/864e5);}
+function countTo(el,target,suffix=''){let v=0;const step=Math.max(1,Math.round(target/60));const t=setInterval(()=>{v+=step;if(v>=target){v=target;clearInterval(t);}el.textContent=v.toLocaleString()+suffix;},24);}
+function init_scratch(sc){const c=sc.querySelector('canvas');if(c.dataset.done)return;c.dataset.done=1;const x=c.getContext('2d');x.fillStyle='#c9a7b8';x.fillRect(0,0,c.width,c.height);x.fillStyle='#fff';x.font='bold 17px sans-serif';x.textAlign='center';x.fillText('用手指刮开这里',c.width/2,c.height/2);x.globalCompositeOperation='destination-out';let down=false;const pos=e=>{const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*c.width/r.width,(t.clientY-r.top)*c.height/r.height];};const rub=e=>{if(!down)return;const[a,b]=pos(e);x.beginPath();x.arc(a,b,26,0,7);x.fill();};c.addEventListener('pointerdown',e=>{down=true;rub(e)});c.addEventListener('pointermove',rub);addEventListener('pointerup',()=>down=false);}
+function quiz(sc,btn,ok,msg){$$('.opts button').forEach(b=>b.classList.remove('right'));btn.classList.add('right');sc.querySelector('.fb').textContent=msg;if(ok)rain(14);}
+show(0);
+</script></body></html>
